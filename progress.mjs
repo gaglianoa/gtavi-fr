@@ -1,5 +1,6 @@
 const cellSize = 3;
 const palette = { red: "#ed4e5f", green: "#5cf3a3" };
+const publicProgress = "https://raw.githubusercontent.com/gaglianoa/gtavi-fr/main/progress.json";
 
 export function validateProgress(data) {
   if (!Number.isSafeInteger(data.total) || data.total < 1 || !Array.isArray(data.translated)
@@ -26,9 +27,23 @@ async function mount() {
   const button = byId("highlight");
   const status = byId("status");
   const format = new Intl.NumberFormat("fr-FR");
-  const response = await fetch("./progress.json", { cache: "no-cache" });
-  if (!response.ok) throw new Error("Suivi indisponible");
-  const data = await response.json();
+  const urls = location.hostname.endsWith(".chatgpt.site")
+    ? [publicProgress, "./progress.json"] : ["./progress.json"];
+  let data;
+  for (const url of urls) {
+    try {
+      const response = await fetch(url, { cache: "no-cache" });
+      if (response.ok) {
+        const candidate = await response.json();
+        validateProgress(candidate);
+        data = candidate;
+        break;
+      }
+    } catch {
+      // Le site hébergé garde une copie du suivi en cas d’indisponibilité de GitHub.
+    }
+  }
+  if (!data) throw new Error("Suivi indisponible");
   const completed = validateProgress(data);
   const percent = new Intl.NumberFormat("fr-FR", {
     style: "percent", minimumFractionDigits: 3, maximumFractionDigits: 3,
@@ -77,8 +92,17 @@ async function mount() {
 
   button.disabled = !completed.size;
   button.addEventListener("click", () => {
-    button.setAttribute("aria-pressed", button.getAttribute("aria-pressed") === "false");
+    const highlight = button.getAttribute("aria-pressed") === "false";
+    button.setAttribute("aria-pressed", highlight);
     drawMarkers();
+    if (highlight) {
+      const row = Math.floor(completed.values().next().value / columns);
+      const bounds = grid.getBoundingClientRect();
+      const y = bounds.top + (row * cellSize / grid.height) * bounds.height;
+      if (y < 0 || y > window.innerHeight) {
+        window.scrollBy({ top: y - window.innerHeight / 2, behavior: "instant" });
+      }
+    }
   });
   resize();
   new ResizeObserver(resize).observe(plot);
