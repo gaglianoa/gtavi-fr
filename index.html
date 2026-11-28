@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14131d">
+  <meta name="description" content="Suivez le doublage communautaire de GTA VI en français de France, réplique par réplique.">
+  <title>GTA VI en français — Suivi du mod communautaire</title>
+  <link rel="icon" href="data:image/gif;base64,R0lGODlhAQABAAAAACw=">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="progress.mjs"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="masthead">
+      <a class="wordmark" href="./" aria-label="GTA VI FR, accueil"><span aria-hidden="true"></span> GTA VI <strong>FR</strong></a>
+      <a class="github" href="https://github.com/gaglianoa/gtavi-fr">Voir le projet sur GitHub</a>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="title">
+        <div>
+          <h1 id="title">GTA VI<br><span>en français.</span></h1>
+          <p>Le doublage communautaire en français de France est en cours. Suivez le projet réplique par réplique.</p>
+        </div>
+        <div class="score" aria-live="polite" aria-atomic="true">
+          <span class="score-label">Avancement du doublage</span>
+          <strong id="percent">—</strong>
+          <span id="count-summary">Chargement de l’avancement</span>
+        </div>
+      </section>
+
+      <section class="tracker" aria-labelledby="map-title">
+        <div class="tracker-top">
+          <div>
+            <h2 id="map-title">La carte du doublage</h2>
+            <p>Une case par réplique du catalogue.</p>
+          </div>
+          <button id="highlight" type="button" aria-pressed="false" disabled>Repérer les cases vertes</button>
+        </div>
+        <div class="legend" aria-label="Légende">
+          <span><i class="swatch complete" aria-hidden="true"></i><strong id="translated">—</strong> doublées</span>
+          <span><i class="swatch pending" aria-hidden="true"></i><strong id="remaining">—</strong> restantes</span>
+        </div>
+        <div class="plot">
+          <canvas id="grid" role="img" aria-label="Carte des répliques en attente de chargement."></canvas>
+          <canvas id="markers" aria-hidden="true"></canvas>
+        </div>
+        <p id="status" class="note" role="status"></p>
+        <noscript><p>Activez JavaScript pour afficher la carte et le compteur.</p></noscript>
+      </section>
+
+      <section class="project" aria-labelledby="help-title">
+        <div>
+          <h2 id="help-title">Participer au mod</h2>
+          <p>Tu veux aider à relire, à tester le doublage ou à signaler une réplique&nbsp;? Ouvre un ticket sur GitHub.</p>
+        </div>
+        <a class="github" href="https://github.com/gaglianoa/gtavi-fr/issues">Participer sur GitHub</a>
+      </section>
+    </main>
+
+    <footer>
+      <p>Projet communautaire non officiel, indépendant de Rockstar Games.</p>
+      <a href="https://six.mics.dev/dialogue">Catalogue de référence</a>
+    </footer>
+  </div>
+</body>
+</html>
